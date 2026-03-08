@@ -1,0 +1,30 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: 'AWS Bedrock POC Foundation'
+
+Parameters:
+  EnvironmentName:
+    Type: String
+    Default: poc-bedrock
+    Description: Environment name for resource naming
+
+Resources:
+  BedrockAccessRole:
+    Type: AWS::IAM::Role
+    Properties:
+      RoleName: !Sub ${EnvironmentName}-bedrock-role
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal:
+              Service: bedrock.amazonaws.com
+            Action: sts:AssumeRole
+      ManagedPolicyArns:
+        - arn:aws:iam::aws:policy/AmazonBedrockFullAccess
+
+Outputs:
+  BedrockRoleArn:
+    Description: ARN of the Bedrock access role
+    Value: !GetAtt BedrockAccessRole.Arn
+    Export:
+      Name: !Sub ${EnvironmentName}-bedrock-role-arn

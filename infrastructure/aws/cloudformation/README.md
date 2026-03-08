@@ -12,25 +12,30 @@ This directory contains CloudFormation templates for deploying AWS resources.
 ## Stacks
 
 ### Foundations
-- `bedrock-access.yaml` - IAM roles for Bedrock access
-- `common-roles.yaml` - Common IAM roles and policies
+- `bedrock-foundation.yaml` - IAM roles for Bedrock access (Phase 1: Foundation Setup)
 
 ### Services
-- `bedrock-kb.yaml` - Bedrock Knowledge Base
-- `bedrock-agent.yaml` - Bedrock Agent configuration
+- `bedrock-kb.yaml` - Bedrock Knowledge Base (Phase 2)
+- `bedrock-agent.yaml` - Bedrock Agent configuration (Phase 2)
 - `lambda-functions.yaml` - Lambda support functions
 
 ## Deployment
 
 Use the PowerShell scripts in `../scripts/` for deployment.
 
+### Phase 1: Foundation Setup
+
 ```powershell
 # Deploy foundation stack
-.\..\..\scripts\deploy-cloudformation.ps1 -Stack "bedrock-access" -Env "poc"
+.\deploy-bedrock-foundation.ps1
 
-# Deploy service stack
-.\..\..\scripts\deploy-cloudformation.ps1 -Stack "bedrock-kb" -Env "poc"
+# Or with custom parameters
+.\deploy-bedrock-foundation.ps1 -EnvironmentName "my-poc" -StackName "my-bedrock-foundation"
 ```
+
+**Note**: After deployment, enable Bedrock model access manually in the AWS Console:
+- Go to AWS Bedrock console > Model access
+- Enable desired models (e.g., Titan, Claude)
 
 ## Parameters
 
@@ -42,6 +47,12 @@ Each environment has its own parameter file:
 
 All stacks can be deleted with a single command:
 
+### Phase 1: Foundation Setup
+
 ```powershell
-.\..\..\scripts\delete-cloudformation.ps1 -Env "poc"
+# Delete foundation stack
+.\delete-bedrock-foundation.ps1
+
+# Or with custom stack name
+.\delete-bedrock-foundation.ps1 -StackName "my-bedrock-foundation"
 ```
